@@ -1,0 +1,63 @@
+# ============================================================
+# Job Digest Configuration — EXAMPLE
+# ============================================================
+# Copy this file to `config.yaml` and fill in your own values.
+#   cp config.example.yaml config.yaml
+# `config.yaml` is gitignored so your secrets stay local.
+# ============================================================
+
+# --- Email Settings ---
+# Set up a Gmail App Password: see README.md for instructions.
+# You can also set these via environment variables:
+#   JOB_DIGEST_EMAIL_ADDRESS, JOB_DIGEST_EMAIL_PASSWORD
+email:
+  smtp_server: smtp.gmail.com
+  smtp_port: 587
+  sender_address: "your-email@gmail.com"
+  sender_password: "xxxx xxxx xxxx xxxx"     # 16-char Gmail App Password
+  recipient_address: "your-email@gmail.com"  # where to send the digest
+
+# --- Target Companies ---
+# Each entry: { name: "Display Name", board: "api-board-slug" }
+# The board slug is the company identifier used in that platform's API.
+companies:
+  greenhouse:
+    - { name: "Example Co", board: "examplecompany" }
+  lever:
+    - { name: "Example Co", board: "examplecompany" }
+  ashby:
+    - { name: "Example Co", board: "examplecompany" }
+
+# --- Keyword Filters ---
+# A job matches if its title or department contains ANY positive keyword
+# AND does NOT contain any negative keyword (all case-insensitive).
+keywords:
+  positive:
+    - "your role keyword"
+    - "another keyword"
+  negative:
+    - "intern"
+    - "senior staff engineer"
+
+# --- Location Filter ---
+# A job matches if its location string contains ANY of these (case-insensitive).
+# An empty location on the job also passes the filter.
+locations:
+  - "San Francisco"
+  - "New York"
+  - "Remote"
+
+# --- Fit Assessment (Claude-powered) ---
+# Scores each job's fit against your resume portfolio and recommends
+# which resume variant to submit. Requires ANTHROPIC_API_KEY env var.
+assessment:
+  enabled: false
+  resume_dir: "Resumes and Cover Letters"
+  model: "claude-sonnet-4-5-20250929"
+  # API key: set ANTHROPIC_API_KEY env var (preferred) or put it here
+  api_key: ""
+
+# --- File Paths (relative to this config file) ---
+paths:
+  seen_jobs: "data/seen_jobs.json"
+  log_file: "logs/job_digest.log"

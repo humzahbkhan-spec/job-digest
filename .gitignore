@@ -1,0 +1,27 @@
+# Secrets / personal config
+config.yaml
+.env
+.env.*
+!.env.example
+
+# Personal materials
+Resumes and Cover Letters/
+
+# Runtime data & logs
+data/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
